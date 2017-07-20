@@ -502,6 +502,9 @@ The USB Key and Working HDD are required for normal system usage. The board will
 ### 7.1. User Scenario A - Journalist working solo in a local network - 1 user, 1 ARM board, 1 SD card, 1 USB Key, 1 HDD
 (Out of security reasons he wants the data off the internet and only on his computer; no internet usage here)
 
+***
+[[images/User Scenario A - LAN.png]]
+***
 
 #### 7.1.1. Data Acquisition
 
@@ -593,6 +596,14 @@ Journalist has to configure the software stack himself:
 
 
 ### 7.2. User Scenario B - War room scenario; same local network; connectivity via LAN cable (High security) or wireless (low security)
+
+
+***
+[[images/User Scenario B - Multi Node - LAN.png]]
+***
+[[images/User Scenario B - Multi Node - WiFi.png]]
+***
+
 
 #### 7.2.1  2+ journalists, 1 ARM board, 1 SD Card, 1 USB Key, 1 HDD with the* *SAME data set - SAME LOCATION**
 
@@ -708,6 +719,10 @@ Each ARM board in this configuration will be configured and loaded with data usi
 ### 7.3. User Scenario C - Virtual war room scenario; multiple nodes in a network via VPN;  - DIFFERENT LOCATIONS
 
 User Scenario C is exactly the same as User Scenario B, but rather than the network connection between the boards happening via WiFi or Ethernet, the boards will be connected via a VPN. All other scenarios are the same as the war-room scenario.
+
+***
+[[images/User Scenario C - Multi Node - VPN - WiFi.png]]
+***
 
 **Implementation**
 
