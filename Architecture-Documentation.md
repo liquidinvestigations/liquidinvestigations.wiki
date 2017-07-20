@@ -38,7 +38,7 @@ We will bundle functionalities such as search, annotation, chat and file-sharing
 
 We want to equip journalists with an end product: a small and portable (ARM Class) device - to be used over an air-gapped secure network. We are utilizing more or less the same software stack on the cloud solution as well as on ARM Class solution.
 
-[[3. Architectural Goals and Constraints|4.-Architectural-Goals-and-Constraints]]  
+[[3. Architectural Goals and Constraints|3.-Architectural-Goals-and-Constraints]]  
 
 [[4. Logical View|4.-Logical-View]]  
 
