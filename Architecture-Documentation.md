@@ -31,7 +31,7 @@ When fully developed, the kit will allow for distributed, non-hierarchical data 
 
 ### 2.1. The Cloud Approach
 
-We will bundle functionalities such as search, annotation, chat and file-sharing, pad, and offer them as a ready-to-use hosted web platform. The bundle is useful for small teams with limited resources. Each team has a separate environment in which their data is protected. We don’t want to re-invent the wheel, so we are analyzing existing software candidates for our freely licensed smart bundle. 
+We will bundle functionalities such as search, annotation, chat and file-sharing, pad, and offer them as a ready-to-use hosted web platform. The bundle is useful for small teams with limited resources. Each team has a separate environment in which their data is protected. We don’t want to re-invent the wheel, so we are analyzing existing software candidates for our freely licensed smart bundle.
 
 
 ### 2.2. The Federated Hardware Approach
@@ -59,7 +59,7 @@ The ARM Class microboard must have a low power profile to be used on the field. 
 
 ### 3.2 Software Constraints
 
-The components of the software stack must be Free \& Open Source Software, and their license must be compatible with the MIT Software License. All the software components must run both on ARM64 and on x86\_64 architectures, under a modern Debian-based Operating System. 
+The components of the software stack must be Free \& Open Source Software, and their license must be compatible with the MIT Software License. All the software components must run both on ARM64 and on x86\_64 architectures, under a modern Debian-based Operating System.
 
 
 Also, considering the hardware constraints stated at section 3.1, all software components must:
@@ -67,7 +67,7 @@ Also, considering the hardware constraints stated at section 3.1, all software c
    * work on the x86\_64 and ARM64 architectures natively
    * not require any virtualization, but support containerization
    * work on Ubuntu Linux 16.04 LTS and Debian 8.7, in productive use at least harden debian is suggested
-   * not require Internet connectivity (must work offline without problems, given obvious constraints) optimized for using search and annotate according to w3c standard (so not necessarly the full hypothesis cloud stack, but something that can store hypothesis datas locally and push after reconnecting in the orginal hypothesis database) 
+   * not require Internet connectivity (must work offline without problems, given obvious constraints) optimized for using search and annotate according to w3c standard (so not necessarly the full hypothesis cloud stack, but something that can store hypothesis datas locally and push after reconnecting in the orginal hypothesis database)
    * not automatically send error reports or any other data to third parties
    * have its logging capabilities configurable
 
@@ -126,7 +126,7 @@ There will be no fine-grained access control in a single instance of the Liquid 
 
 ### 4.3 Search Tool
 
-The Search Tool component provides the End User with the capability of searching through large collections of documents using search queries. The Search Tool should be able to process various file types including PDF files, Word documents and spreadsheets, as well as email collections. 
+The Search Tool component provides the End User with the capability of searching through large collections of documents using search queries. The Search Tool should be able to process various file types including PDF files, Word documents and spreadsheets, as well as email collections.
 
 The user should be able to manually upload documents via web interface. In the Federated Approach, the End User should be able to plug in an external storage drive to be imported into the Search Tool. The external storage drive must not be modified in any way during the import operation.
 
@@ -215,7 +215,7 @@ The Administrator will be guided in a step-by-step fashion to:
    * name the collection that will be created from the data on the device
    * confirm the data import
 
-After the user provides the disk, it will be mounted as read-only. 
+After the user provides the disk, it will be mounted as read-only.
 Firstly, all the files on the drive will be Hoover will be used to create a collection named by the user, using the data on the HDD.
 
 ### 5.3 The Data Export Process
@@ -259,228 +259,5 @@ The End User will be guided to:
 The board will detect the upgrade on the first startup (because the system version saved on **Working HDD** differs) and will migrate all data present on the **Working HDD**.
 
 
-## 6. Implementation View
-
-The implementation view illustrates a system from a programmer's perspective and is concerned with software development and management.
-
-
-### 6.1 The User-Oriented Software Stack
-
-This section describes the software components that the End User interacts with.
-Technical details about setting up these software components are not in the scope of this document.
-
-#### 6.1.1 Search Tool: Hoover
-
-Hoover is a search tool for large collections of documents. It glues together proven open-source technologies like elasticsearch and Apache Tika to aid the work of investigative journalists.
-
-The Hoover stack is comprised on two components written in the Django framework: search and snoop.
-
-The Hoover stack has the following dependencies:
-
-   * python 3.5+
-   * elasticsearch 2.x server
-   * 2 x postgresql databases
-   * Apache Tika 1.14.x server
-   * writeable log directory
-   * several tools and libraries
-
-Only the search component needs an open http(s) port which the user connects to. It supports and external OAuth2 backend that is used with the Liquid Investigations software stack.
-
-#### 6.1.2 Chat: Rocket.Chat
-
-Rocket.Chat is to be deployed without Docker. It requires Node.js, MongoDB, curl and imagemagick as the only dependencies. Rocket.Chat requires an open HTTP port for communicating with the user.
-
-#### 6.1.3 Wiki: DokuWiki
-
-DokuWiki is a simple to use and highly versatile Open Source wiki software that doesn't require a database. Instead, all the wiki pages are stored as files on disk. Also, it has several functionalities such as full text search and namespaces.
-
-In the intermediate phase of development, DokuWiki will be used without OAuth2, and the users are stored in a file database that has a simple format.
-
-DokuWiki only needs a working PHP installation to work. It is extendable through plugins. The OAuth2 plugin \url{https://www.dokuwiki.org/plugin:oauth?s}[]=oauth2 is used for the Liquid Investigations software stack.
-
-#### 6.1.4 File storage and sharing: Davros
-
-Davros is a file storage and sharing service built as an Sandstorm app. The Liquid Investigations project cannot use Sandstorm as a platform, as it does not support the ARM64 architecture, but only uses Davros as a standalone component of the system. Davros does not require a database, as it only uses the filesystem for storage.
-
-The Davros service will have an OAuth2 wrapper implemented for the Liquid Investigations software stack.
-
-All authorised users will have access to all the documents in the Davros instance. No access control will be implemented.
-
-\url{https://github.com/mnutt/davros}
-
-\url{http://sentre.de:6080/grain/D8Dx2H6bf4DWFkMwjhET2a/software/file-explorers-compared}
-
-
-#### 6.1.5 Collaborative editing: Etherpad
-
-Etherpad is a web-based collaborative real-time editor, allowing authors to simultaneously edit a text document, and see all of the participants' edits in real-time, with the ability to display each author's text in their own color.
-
-Each document, or "pad", will be accessible with a separate URL, if the user is logged in. No access control is implemented; all users that have logged in can create, edit and remove pads from the system.
-
-Etherpad depends on Node.js and does not need any databases. A wrapper around Etherpad will be implemented for OAuth2 authorization using Liquid-Core as the backend.
-
-
-#### 6.1.6 Digital annotations: Hypothes.is
-
-Hypothesis is a service for annotating web pages. It is possible to annotate a fragment of text or the entire page. There is support for annotating PDF documents by loading them in a modified PDF.js viewer.
-
-The software is open source and can be self-hosted. It comes with a Docker configuration, but for the microboards, it is deployed as a Python app directly in the host OS. It requires PostgreSQL and Elasticsearch v1.
-
-Hypothesis has its own user system. There is ongoing work to support social authentication, based on OAuth2. There is also support for 3rd party accounts, in separate namespaces, but 3rd party accounts can only create/view annotations, they have no access to the mail Hypothesis webapp pages. Finally, it's possible to set up an HTTP reverse proxy, that injects a header in the request before it's sent to Hypothesis, which specifies the currently logged-in user. For the Liquid bundle, the initial integration for Q1 is to synchronize the user database with the Liquid users app. Later we can implement single-sign-on using a reverse proxy to set the current-user header.
-
-In order to annotate a web page, the Hypothesis client is loaded as a javascript embed, which loads an iframe with the annotations UI. The iframe's URL is hardcoded in the client app. For the Liquid bundle, the iframe must be loaded from our own Hypothesis server, so we provide a custom build of the client app.
-
-
-#### 6.1.7 Single Sign On and User Management: Liquid-Core
-
-The liquid-core app serves as the central user database in the bundle. It's a Django app with django-oauth-toolkit which acts as an OAuth2 provider. The users are stored as plain Django users, and they can be managed via Django's admin pages.
-
-
-### 6.2 Other Software Components
-
-These software components are needed both in the **Cloud Approach** and in the **Federated Hardware Approach**. The End User does not interact with these software components directly, but they are required by other software components.
-
-
-#### 6.2.1 Search Engine: elasticsearch
-
-The Liquid Investigations software stack depends on two versions of elasticsearch: 1.x for Hypothes.is, and 2.x for Hoover.
-
-These two servers will run concurrently on the same machine on different ports. The servers do not need an external port to be available.
-
-
-#### 6.2.2 HTTP Web Server: Nginx
-
-Nginx is used as a reverse http proxy between all of the services available through HTTP (Hoover, Hypothes.is, Etherpad, Davros, DokuWiki and Liquid Core).
-
-
-#### 6.2.3 User Authentication Scheme: OAuth2
-
-OAuth 2 is an authorization framework that enables applications to obtain limited access to user accounts on an HTTP service. It works by delegating user authentication to the service that hosts the user account, and authorizing third-party applications to access the user account.
-
-In the Liquid Investigations software stack, all the user-oriented services (except Hypothes.is) will be registered as third-party applications. The Liquid-Core component will serve as an OAuth2 backend and login page.
-
-Hypothes.is does not support OAuth2 as a authorization backend, and thus will not be usable with Single Sign-On.
-
-### 6.3 The ARM-class board Management Software Stack
-
-These software components are needed in the **Federated Hardware Approach**, on ARM-Class boards. They will provide additional functionality related to:
-
-   * User Communication (through a WiFi Hotspot or LAN)
-   * Network Discovery (to other ARM-Class boards and/or a central authority)
-   * Data Management
-       * data import from a USB drive / stick
-       * HDD encryption
-       * replication of data (cloning data for other boards)
-       * export of data for use without the Liquid Investigations software stack
-
-#### 6.3.1 Operating System: Ubuntu 16.04 LTS
-
-The Ubuntu 16.04 LTS operating system has been chosen because it has the following advantages:
-
-   * it's a Long Term Support variant of the operating system
-   * it's the most up to date version of the Ubuntu OS at the time of writing
-   * it's the only Linux officially supported by HardKernel, the company that manufactures Odroid-C2
-   * it's supported by all other major ARM64 microboard manufacturers
-
-#### 6.3.2 mDNS: avahi-daemon
-
-The Avahi mDNS/DNS-SD daemon implements Apple's Zeroconf architecture (also known as "Rendezvous" or "Bonjour"). The daemon registers local IP addresses and static services using mDNS/DNS-SD and provides two IPC APIs for local programs to make use of the mDNS record cache the avahi-daemon maintains.
-
-The daemon is used on the boards to make them available through the **appname.boardname.local** scheme.
-
-This service will be used as a fallback if the board's DNS server is not available for use (e.g. it has not been set up in the router).
-
-
-#### 6.3.3 DNS: dnsmasq
-
-Dnsmasq is a lightweight DNS + DHCP server. It's configured to allocate IP addresses to computers connecting to the board via WiFi or Ethernet cable. It also serves as DNS server for the *.liquid domain (pointing to the board's IP address), and proxies all other requests to upstream DNS servers, if an Internet connection is available.
-
-
-#### 6.3.4 Hotspot \& Access Point Management: hostapd
-
-Hostapd (Host access point daemon) is a user space software access point capable of turning normal network interface cards into access points and authentication servers.
-
-This daemon is used to configure an external WiFi card in access point mode, so the user can connect to the board through WiFi, without the need for an ethernet connection.
-
-
-#### 6.3.5 Routing and Networking
-
-The ARM board creates a virtual bridge network interface for computers connecting to the board. The WiFi hotspot interface is part of this bridge. In the current implementation, the Ethernet interface expects a DHCP server on the network, and it acts as a connection to the Internet. In the future it's envisioned that the Ethernet interface can be part of the same bridge, to serve as a secure method of connecting to the board, which is not vulnerable to WiFi snooping.
-
-
-#### 6.3.6 SD Card Image Setup: Ansible
-
-Ansible is used for setting up new systems with the Liquid Investigations Software Stack.
-
-All the packages, configurations and commands required to get a working system are installed using Ansible confiurations.
-
-In the Cloud Approach, Ansible installs everything in one pass. After the installation is completed, the server will have to restart and all the required services will be installed and configured.
-
-In the Federated Hardware Approach, Ansible is used in a chroot environment to create the read-only image that can be written on an SD card. This setup requires a working image for the ARM microboard that is being used.
-
-This is a two-step setup: first, Ansible is used to install all the packages and configurations on the image that will be mounted as read-only on the board. All the tasks that require write-enabled storage (creating databases, elasticsearch indexes and log directories) will be run during the initial configuration of a project (using a series of bash scripts).
-
-
-#### 6.3.7 Data Encryption: LUKS
-
-LUKS is the standard for Linux hard disk encryption. If disk encryption is enabled when setting up the **Working HDD**, the keys for the disk will be created by LUKS.
-
-At boot time, when the **Working HDD** is checked, it will be unlocked with LUKS if the USB Key is present and has the appropriate key.
-
-Different keys will be created for each **Working HDD**. 
-
-### 6.4 Hardware Implementation
-
-This section is concerned with the hardware components required in the **Federated Hardware Approach **and how they interact with the Software Stack.
-
-
-#### 6.4.1 The ARM-class board: Khadas VIM
-
-The Khadas VIM is a ARM 64-bit quad-core single board computer.
-The board the supported platform for the Liquid Investigations Federated Hardware Approach.
-
-Important tech specifications:
-
-   * ARM Cortex-A53: 64bit, quad-core
-   * 2 GB DDR3 SDRAM
-   * UHS-1 SDR50 MicroSD Card slot
-   * eMMC5.0 8GB/16GB
-   * 2 x USB 2.0 Host, 1 x USB-C OTG
-   * Ubuntu 16.04 LTS
-\url{http://sentre.de:6080/grain/D8Dx2H6bf4DWFkMwjhET2a/hardware/board\_comparison\_chart}
-
-#### 6.4.2 SD Card for the ARM-class board
-
-The SD Card must have a capacity of at least 16GB and must be rated at least UHS Class 1.
-The card contains the Ubuntu 16.04 LTS for arm64 Operating System and a version of the Liquid Investigations Software Stack.
-
-The card will be mounted read only by the system, so its payload will never change.
-
-The OS + Software Stack combination will be provided to End Users as a **liquid-system-image.img** file that can be written to the SD Card. The **liquid-system-image.img** files are versioned and updated across planned releases.
-
-
-#### 6.4.3 Configuration USB Key
-
-The USB Key is a small USB drive that has at least 1GB storage space.
-
-Initially, the board first uses the USB Key to communicate its configuration, passwords and recovery keys to the End User in a safe and reliable way. After the initial setup, the board will store only the default decryption key on the USB Key, and thus will be needed to mount the **Working HDD** that is encrypted with LUKS.
-
-
-#### 6.4.4 Working HDD for storage of Project Data
-
-All the data is stored on an encrypted external HDD named the **Working HDD**.
-
-This HDD will be managed exclusively by the ARM microboard.
-This HDD will contain:
-
-   * databases for all the services
-   * elasticsearch indexes
-   * modified configuration files
-   * temporary data and caches
-This HDD should be large enough to store all of the indexable datasets, plus wiki and shared content, plus 3Gb for any transient run-time data (logs, tmpfiles, \&c.)
-
-#### 6.4.5 Link between USB Key and Working HDD
-
-The USB Key and Working HDD are required for normal system usage. The board will not be able to load the data on the Working HDD without the decryption key that is stored on the USB Key. Also, the board will have no data to load if no Working HDD is connected to it.
-
-[[User Scenarios|7.-User-Scenarios]]
+[[6. Implementation View|6.-Implementation-View]]
+[[7. User Scenarios|7.-User-Scenarios]]
