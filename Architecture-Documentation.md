@@ -259,5 +259,6 @@ The End User will be guided to:
 The board will detect the upgrade on the first startup (because the system version saved on **Working HDD** differs) and will migrate all data present on the **Working HDD**.
 
 
-[[6. Implementation View|6.-Implementation-View]]
+[[6. Implementation View|6.-Implementation-View]]  
+
 [[7. User Scenarios|7.-User-Scenarios]]
