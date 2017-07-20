@@ -1,3 +1,5 @@
+[[Getting Started|Getting-Started]]
+
 [[Architecture Documentation|Architecture-Documentation]]
 
 [[1. Introduction|1.-Introduction]]  
