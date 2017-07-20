@@ -1,6 +1,6 @@
 # Liquid Investigations System: Architecture Documentation
 
-[[1. Introduction|2.-Introduction]]  
+[[1. Introduction|1.-Introduction]]  
 
 [[2. High Level Description|2.-High-Level-Description]]  
 
