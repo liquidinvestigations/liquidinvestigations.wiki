@@ -1,1 +1,4 @@
-Welcome to the liquidinvestigations wiki!
+[[Getting Started|Getting-Started]]
+
+[[Architecture Documentation|Architecture-Documentation]]
+
