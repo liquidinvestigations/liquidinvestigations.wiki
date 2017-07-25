@@ -16,7 +16,7 @@ These scenarios describe deployments in which there is a single Liquid Node (ARM
 
 [[images/User Scenario A - WiFi.png]]
 
-In the default scenario, the board is configured as a WiFi hotspot. The following configuration options must be set in the `config.yml` file on the board's USB key:
+In the default scenario, the board is configured as a WiFi hotspot, DHCP server, and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
 
  - hostname
  - hotspot SSID
@@ -28,9 +28,17 @@ After the board has booted and the user connects to the hotspot, collaboration s
 See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
 
 ---
-
-
 [[images/User Scenario A - LAN.png]]
+
+In this scenario, the board is configured as a DHCP and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
+
+ - hostname
+ - admin username
+
+After the board has booted, collaboration services will be available to the user at the specified hostname.
+
+See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
+
 
 ### User Scenario B
 
