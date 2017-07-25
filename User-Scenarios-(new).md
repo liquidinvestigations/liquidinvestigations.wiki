@@ -1,0 +1,43 @@
+# 7. Scenarios
+
+## Cloud approach (no ARM board)
+
+   * User receives from us (if we're hosting the platform) or from their own sysadmin (if they choose to host the bundle on their own) the following:
+       * url to software bundle instance
+       * user \& password
+
+   * User logs in with their user/password to this URL and is able to use the system.
+
+## Federated Approach (ARM boards)
+
+### User Scenarios A
+
+These scenarios describe deployments in which there is a single Liquid Node (ARM board). This board can be configured to support journalist collaboration via either WiFi or LAN.
+
+[[images/User Scenario A - WiFi.png]]
+
+In the default scenario, the board is configured as a WiFi hotspot. The following configuration options must be set in the `config.yml` file on the board's USB key:
+
+ - hostname
+ - hotspot SSID
+ - hotspot password
+ - admin username
+
+After the board has booted and the user connects to the hotspot, collaboration services will be available to the user at the specified hostname.
+
+See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
+
+---
+
+
+[[images/User Scenario A - LAN.png]]
+
+### User Scenario B
+
+[[images/User Scenario B - Single Node - WiFi.png]]
+---
+[[images/User Scenario B - Single Node - LAN.png]]
+---
+[[images/User Scenario B - Multi Node - WiFi.png]]
+---
+[[images/User Scenario B - Multi Node - LAN.png]]
