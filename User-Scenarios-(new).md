@@ -14,6 +14,7 @@
 
 These scenarios describe deployments in which there is a single Liquid Node (ARM board). This board can be configured to support journalist collaboration via either WiFi or LAN. Multiple journalists can connect and collaborate on the network.
 
+---
 [[images/User Scenario A - WiFi.png]]
 
 In the default scenario, the board is configured as a WiFi hotspot, DHCP server, and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
@@ -59,6 +60,7 @@ See the [sample configuration files](https://github.com/liquidinvestigations/liq
 
 These scenarios describe deployments in which there are multiple Liquid Nodes (ARM boards). These boards can be configured to support journalist collaboration via either WiFi or LAN (we currently do not support mixing WiFi and LAN). Multiple journalists can connect and collaborate on the network.
 
+---
 [[images/User Scenario B - Multi Node - WiFi.png]]
 
 In this scenario, one board is configured as a DHCP and DNS server. The other is configured as a DHCP client. The following configuration options must be set in the `config.yml` file on the boards' USB keys:
