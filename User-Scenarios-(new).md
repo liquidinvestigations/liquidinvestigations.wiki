@@ -18,10 +18,18 @@ These scenarios describe deployments in which there is a single Liquid Node (ARM
 
 In the default scenario, the board is configured as a WiFi hotspot, DHCP server, and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
 
- - hostname
- - hotspot SSID
- - hotspot password
- - admin username
+```yaml
+liquid_hostname: liquidnode.liquid
+admin_user:
+  name: admin
+
+network:
+  lan:
+    wifi:
+      ssid: foo
+      password: bar
+    mode: dhcp_server
+```
 
 After the board has booted and the user connects to the hotspot, collaboration services will be available to the user at the specified hostname.
 
@@ -32,19 +40,62 @@ See the [sample configuration files](https://github.com/liquidinvestigations/liq
 
 In this scenario, the board is configured as a DHCP and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
 
- - hostname
- - admin username
+```yaml
+liquid_hostname: liquidnode.liquid
+admin_user:
+  name: admin
 
+network:
+  lan:
+    interface: eth0
+    mode: dhcp_server
+```
 After the board has booted, collaboration services will be available to the user at the specified hostname.
 
 See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
 
 
-### User Scenario B
+### User Scenarios B
 
 [[images/User Scenario B - Single Node - WiFi.png]]
+
+In the default scenario, the board is configured as a WiFi hotspot, DHCP server, and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
+
+```yaml
+liquid_hostname: liquidnode.liquid
+admin_user:
+  name: admin
+
+network:
+  lan:
+    wifi:
+      ssid: foo
+      password: bar
+    mode: dhcp_server
+```
+
+After the board has booted and the user connects to the hotspot, collaboration services will be available to the user at the specified hostname.
+
+See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
 ---
 [[images/User Scenario B - Single Node - LAN.png]]
+
+
+In this scenario, the board is configured as a DHCP and DNS server. The following configuration options must be set in the `config.yml` file on the board's USB key:
+
+```yaml
+liquid_hostname: liquidnode.liquid
+admin_user:
+  name: admin
+
+network:
+  lan:
+    interface: eth0
+    mode: dhcp_server
+```
+After the board has booted, collaboration services will be available to the user at the specified hostname.
+
+See the [sample configuration files](https://github.com/liquidinvestigations/liquidinvestigations/tree/master/sample_configs) for reference.
 ---
 [[images/User Scenario B - Multi Node - WiFi.png]]
 ---
