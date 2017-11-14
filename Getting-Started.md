@@ -1,6 +1,2 @@
-NOTE: This page is very much a WIP. :)
-
- - Get an image appropriate to your architecture
- - Burn it to an SD card
- - Configure your node
- - Boot it!
+Update this section with info form here:
+https://github.com/liquidinvestigations/docs/tree/master/manual
